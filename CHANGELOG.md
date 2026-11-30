@@ -9,6 +9,22 @@ improvised at `git commit` time.
 Bodies are narrative: what changed, why, and what was measured. This file is
 never rewritten.
 
+## 0.1.10 - Update the Playwright test runner to 1.65.1
+
+The browser acceptance checks run on Playwright 1.65.1, still pinned exactly in
+package.json and the lockfile. Playwright is a development-only test runner:
+the prototype's runtime has no npm dependency and nothing here is deployed, so
+this changes only how the checks run, not what the gateway serves. The patch
+release carries two upstream regression fixes, one for decorated classes with
+static fields under useDefineForClassFields: false and one for test locations
+reported a column off under Bun 1.4.4 and later. Neither reaches this
+repository: the specs are plain .mjs files run by Node, with no TypeScript,
+decorators or Bun. The bundled Chromium is Chrome for Testing 159.0.8154.6.
+Dependabot's prototype check passed on its branch, and a local run on Node 22
+against that Chromium build repeated it: the hls.js vendor check, the 32 Node
+checks and the 20 Chromium checks all passed. This incorporates Dependabot
+PR #2, whose branch was already current with master.
+
 ## 0.1.9 - Update the Node setup action to 7.1.0
 
 The prototype workflow uses the reviewed setup-node 7.1.0 commit, still pinned
