@@ -135,9 +135,13 @@ the synthetic demo and a Plex-shaped HTTP fixture, including MP4 and decoded
 HLS segments. Browser acceptance must verify persistence by leaving and
 reopening the season, not merely by inspecting a temporary progress label.
 
-Before claiming real acceptance, connect the owner's server, confirm that one
-series contains its seasons and episodes, play a known file, stop and reopen
-it at the saved position, and verify watched state from a second client.
+The owner accepted the grouping of a real Other Videos library after
+connecting locally. The remaining real-server checks use a known file:
+start playback, stop, reopen at the saved position, and verify watched state
+from a second client. The physical launcher trial confirmed that the
+TV's native Plex app opens and returns to Home. The TV did not run this
+browser prototype as part of that trial. See the
+[webOS runbook](runbook.md#webos-launcher).
 
 ## Sources and assets
 

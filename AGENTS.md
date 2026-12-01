@@ -62,17 +62,15 @@ hatch declared in both, named by `HOOK_ESCAPE_VAR` at the top of each hook:
 
 **tv** — Our own home-screen layout and operating-system customization for smart TVs, starting with LG (webOS).
 
-**Phase: browser prototype.** The local Plex client runs independently of
-physical TV installation. [ADR-002](docs/decisions.md) records that scope and
-[docs/browser-prototype.md](docs/browser-prototype.md) describes the application.
-[ADR-001](docs/decisions.md) remains the physical Home-replacement decision;
-unfinished device and real-server acceptance stays in the queue.
+**Phase: browser prototype and first physical TV trial.** The local Plex client
+runs independently of the CleanYourTV installation. [ADR-002](docs/decisions.md)
+records the prototype scope. The [webOS runbook](docs/runbook.md#webos-launcher)
+records implementation of ADR-001, tested versions, and recovery.
 
-**First target TV: the owner's LG 43UP7500PSF** — a 2021 model on webOS 6.x,
-whose web engine is Chromium 79, with a conventional remote, on firmware
-03.53.45. Everything is built and measured against it first; the owner's other
-TVs come after it works. What that platform allows and refuses is in
-[docs/references.md](docs/references.md).
+**First target TV: the owner's LG 43UP7500PSF** is a 2021 model with webOS 6,
+Chromium 79 and a conventional remote. Its first launcher trial ran on firmware
+03.60.96. Keep results for each exact model and firmware in the runbook and
+unfinished device and real-server acceptance in the queue.
 
 - **Catalog:** Native Plex TV hierarchy and local grouping of Other Videos by
   existing folders under ADR-004. Keep original numeric video ratingKeys for

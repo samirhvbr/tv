@@ -17,40 +17,34 @@ status changes to `SUPERSEDED` and it names the ADR that replaced it.
 **Status:** `ACCEPTED` · 26/10/2026
 
 **Context.** Two routes were open on the first target (LG 43UP7500PSF,
-webOS 6.x, firmware 03.53.45): Developer Mode — no root, reversible, but
-sessions expire in about 40 days and take the installed app with them — or
-root, which is persistent but runs a third-party exploit against the TV and
-freezes its firmware below whatever release patches that exploit. Both were
-genuinely open on this firmware; [docs/references.md](references.md) has the
-evidence and the tradeoffs for each. The owner chose root, on this specific
-TV, with the risk stated plainly: *"se der problema, ok faz parte."*
+webOS 6.x, firmware 03.53.45). LG Developer Mode installs a separate app whose
+session can expire. Root can support a persistent Home replacement, with
+compatibility and security consequences that depend on the firmware. The
+owner accepted the risk for this specific TV. The
+[reference notes](references.md) describe the options considered.
 
 **Decision.** Root the first target and build on top of
 [lasharor/cleanyourtv-WebOS](https://github.com/lasharor/cleanyourtv-WebOS) as
-the Home replacement, reached with
-[throwaway96/slopbro](https://github.com/throwaway96/slopbro) (AGPL-3.0-or-later)
-and the [webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel)
-it installs for persistence. **The owner runs all three against the physical
-TV**, following each project's own README and install guide —
-[CLAUDE.md](../CLAUDE.md) (*Never touch*) keeps that act the owner's, never
-the agent's, and this repository does not keep a rewritten copy of those
-install steps. What this repository tracks is the decision and what gets built
-once the TV is rooted.
+the Home replacement, using Homebrew Channel on the rooted TV. The first trial
+used SlopBro on the starting firmware. **The owner performs all system
+changes on the physical TV** under [the repository instructions](../AGENTS.md).
+The [webOS runbook](runbook.md#webos-launcher) records the first trial and
+the launcher procedure from an already-rooted TV.
 
 **Consequences.**
-- The TV stops receiving further LG OTA updates from the moment it is rooted —
-  the firmware is frozen at or below whatever release patches the exploit used.
+- LG firmware updates remain possible after rooting. The owner's unit
+  retained existing root after updating to 03.60.96. Future updates can remove
+  root or change launcher compatibility. Update blocking is a separate
+  Homebrew Channel setting.
 - A failed root attempt, or a bad flash afterward, can brick the TV. The owner
   accepted that cost for this TV before this ADR was written.
-- No 40-day Developer Mode session to renew, and no risk of an installed app
-  disappearing when one expires ([runbook.md](runbook.md)).
+- The Homebrew Channel route does not depend on the LG Developer Mode session.
 - LG's Home is **replaced outright** by cleanyourtv-WebOS, not reached by a
   number key from alongside it. That changes what building "our own layout"
   means here: it becomes a customization of cleanyourtv-WebOS's launcher
   rather than a separate app in the Free My TV shape this project first
-  considered. Exactly how — a theme, a fork, a mode it adds — is still open
-  and is its own ADR, informed by what cleanyourtv-WebOS looks like once
-  installed, not decided sight unseen here.
+  considered. The installed launcher now provides a basis for a separate ADR
+  about the layout, such as a theme, a fork, or an added mode.
 - [docs/references.md](references.md) already reflects both routes as real
   (0.1.4); this ADR is what makes one of them the project's direction.
 

@@ -9,6 +9,18 @@ improvised at `git commit` time.
 Bodies are narrative: what changed, why, and what was measured. This file is
 never rewritten.
 
+## 0.1.11 - Document the first webOS launcher deployment
+
+Record the first physical TV trial and the procedure for evaluating another
+unit. The owner started with firmware 03.53.45, retained existing root through
+the upgrade to 03.60.96, and updated Homebrew Channel from 0.7.3 to 0.8.0.
+CleanYourTV service 1.6.34 and launcher 1.5.27 finished setup after switching
+to the alternate mounting method. The owner checked Plex app launch and Home
+return, HDMI 1 picture and sound, and standby and wake. Record when a reboot
+is needed, how to recover LG's Home, and which results still need a test. This
+is a documentation change based on the physical trial. It changes no runtime
+behavior and publishes no raw TV logs or device identifiers.
+
 ## 0.1.10 - Update the Playwright test runner to 1.65.1
 
 The browser acceptance checks run on Playwright 1.65.1, still pinned exactly in

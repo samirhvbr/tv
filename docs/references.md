@@ -2,7 +2,8 @@
 
 > **Status:** `ACTIVE` · What has been looked at so far, what each thing is, what
 > it can and cannot give an LG app, and **how each fact was checked**. Checked
-> on 26/10/2026; star counts are from that day and move fast.
+> on October 26, 2026, with first-TV results added on December 1, 2026. Star
+> counts refer to the original review.
 
 None of these is a dependency. A reference without a license is an idea, never
 code: no license means all rights reserved. Code taken from an MIT one gets its
@@ -14,7 +15,7 @@ attribution in [`../NOTICE`](../NOTICE) in the commit that brings it.
 |---|---|
 | **documented** | What the project or vendor says about itself — a README, a doc page, a forum answer. Not checked further |
 | **code read** | We read the code (or the screenshots) and the claim matches it |
-| **tested** | It ran on our TV. **Nothing is at this level yet** |
+| **tested** | Observed on the exact unit and versions recorded in the [webOS runbook](runbook.md#webos-launcher). |
 
 ## The projects
 
@@ -23,8 +24,8 @@ attribution in [`../NOTICE`](../NOTICE) in the commit that brings it.
 | Instagram reel by `@travaoscroll` | The trigger. Claims one Claude Code prompt strips every ad from a smart TV, no root, open source, "17k stars in 4 days", 70+ models including LG and Samsung. Instagram marks the profile as AI-generated, and the caption sells a "system" by DM | — | — | Nothing to build on. Its numbers mix CleanYourTV and Free My TV | documented (the caption) |
 | [Gathin23/cleanyourtv](https://github.com/Gathin23/cleanyourtv) | Debloats Android TV and Google TV over Wi-Fi ADB and installs an Apple TV-style launcher. Created 17/10/2026, ~38.7k stars. Python | **No** — webOS has no ADB | Not recognized by GitHub | The shape of the idea (an agent drives the install; everything reversible), not the mechanism | documented |
 | [simbasjungles/free-my-tv](https://github.com/simbasjungles/free-my-tv) | An ad-free home screen for Google TV, LG webOS and Samsung Tizen. Created 19/10/2026, ~4.8k stars | **Yes**, webOS 3 or newer, through Developer Mode | MIT | **The closest thing to this project**, and the integration to study: listing apps, launching them, inputs, persistence, the shelf editor. Details below | documented; `web/tv.js` code read |
-| [lasharor/cleanyourtv-WebOS](https://github.com/lasharor/cleanyourtv-WebOS) | A launcher that **replaces** LG's Home, plus an optional debloat of LG's ads and telemetry. Takes over Home with a RAM-only mount, so a reboot without its boot scripts brings LG's Home back. Created 21/10/2026, ~240 stars; its author tested one OLED on webOS 25 | Only **rooted** TVs with the Homebrew Channel, webOS 5 or newer | Not recognized by GitHub | The route to study if replacing LG's Home becomes the direction — root is open on the first target after all, see [below](#root-on-the-first-target) | documented |
-| [throwaway96/slopbro](https://github.com/throwaway96/slopbro) | A public PoC that roots a webOS TV by exploiting a vulnerability in its `jsserver` component, then installs the Homebrew Channel for persistence. Reported to work on webOS 4–11. Created 08/06/2026, ~520 stars | Yes — and **it reaches the first target's exact firmware**, see below | AGPL-3.0-or-later | The route to root, if the owner decides that is the direction | documented |
+| [lasharor/cleanyourtv-WebOS](https://github.com/lasharor/cleanyourtv-WebOS) | A replacement for LG's Home with optional ad and telemetry controls. A reboot without the launcher's startup scripts brings LG's Home back. | Rooted TVs with Homebrew Channel, webOS 5 or newer | MIT | The first TV's launcher and the basis for layout work | tested on the 43UP7500PSF with firmware 03.60.96 |
+| SlopBro | The tool used by the owner for the first TV's initial root | Firmware-dependent | AGPL-3.0-or-later | Historical first-TV record under [ADR-001](decisions.md#adr-001--root-the-first-target-tv-then-build-on-cleanyourtv-webos) | owner confirmed on 03.53.45 |
 | [marcreichel/apple-tv](https://github.com/marcreichel/apple-tv) | A proof of concept of the Apple TV (tvOS) home screen in plain HTML, CSS and JavaScript: tiles with the tvOS parallax tilt, a dock row, drag and drop. 2021, last push 05/2023, 7 files, [live demo](https://marcreichel.github.io/apple-tv/). **The owner's favourite look** | The technology does — a webOS app *is* a web page | MIT, as is its tilt component [apple-tv-card](https://github.com/marcreichel/apple-tv-card) (maintained, 06/2026) | The look, and only the look. What it lacks on a TV is listed below | code read |
 | [kwameaj67/AppleTV](https://github.com/kwameaj67/AppleTV) | An iPhone clone (Swift, UIKit compositional layout) of the Apple TV app's *Store* tab: a hero carousel, a ranked chart, shelves of cards. 2022 | No — iOS | None | The section structure of a content screen, as an idea | code listing and screenshots read |
 | [lechium/tvOSSettingsViewAuto](https://github.com/lechium/tvOSSettingsViewAuto) | A tvOS app (Objective-C, 2016, by Kevin Bradley, the author of nitoTV) recreating the pre-tvOS Apple TV menu: a settings-style list on the right and, on the left, a large preview — image, description, metadata — that follows the focus; selecting a row cycles its value. The *Weather*, *RSS* and *YouTube* entries are sample rows with a static icon, **not live widgets** | No — tvOS | MIT | The list-plus-preview pattern, for a settings or app-detail screen | code and screenshot read |
@@ -42,31 +43,12 @@ attribution in [`../NOTICE`](../NOTICE) in the commit that brings it.
 
 ## Root on the first target
 
-**Correction, same day:** the paragraph below, in 0.1.3, concluded root was
-"very likely closed" on firmware 03.53.45 from the *faultmanager* and
-*DejaVuln* patch histories alone, without checking the tool that actually
-tracks this. The owner checked [CanI.RootMy.TV](https://cani.rootmy.tv) and it
-is wrong: **03.53.45 is itself the latest version a current tool can root.**
-The lesson, not just the fact: when a checker for the exact question exists,
-use it first — don't infer the answer from adjacent patch notes.
-
-Four older exploits (`faultmanager`, `DejaVuln`, `ASM`, `crashd`) are patched,
-each below 03.41.00. [**SlopBro**](https://github.com/throwaway96/slopbro) is
-not: CanI.RootMy.TV lists `03.53.45` as its latest known rootable version for
-this exact model (`UP7500PSF.AWZ`, webOS 6.x). SlopBro is a public PoC
-(AGPL-3.0, ~520 stars, last pushed 28/09/2026) for a webOS vulnerability,
-reported to work on webOS 4–11; it pairs with the TV over its own
-remote-control service and, once run, installs the
-[webOS Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel)
-for persistence. Evidence: documented (CanI.RootMy.TV, checked by the owner;
-SlopBro's own README, read in full).
-
-**What this changes:** the route decision in [the queue](../.continue/README.md)
-reopens as a real two-way choice, not a proposal with root foreclosed. It
-carries real costs the Developer Mode route does not — using a third-party
-exploit against your own TV, and keeping the firmware frozen below whatever
-version patches it, which means no further LG OTA updates once rooted. That
-tradeoff is the owner's to weigh, not this document's to resolve.
+The October review first inferred compatibility from older patch notes. The
+owner checked the exact model and firmware and later established root on
+03.53.45. The [physical trial](runbook.md#webos-launcher) distinguishes that
+initial result from root surviving an update to 03.60.96 on the same unit.
+Launcher compatibility is a separate check, with results recorded by model,
+firmware, and CleanYourTV version.
 
 ## Free My TV on LG — how the route works
 

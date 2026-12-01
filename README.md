@@ -7,8 +7,10 @@ Our own media interface and home-screen customization, starting with a
 
 The prototype groups series, seasons and episodes, provides explicit parent
 navigation, and synchronizes playback progress without a page reload. Plex
-remains the catalog, media and per-user playback-state server. The physical
-Home replacement under ADR-001 remains separate work.
+remains the catalog, media and per-user playback-state server.
+The first physical LG now runs CleanYourTV as Home. The
+[webOS runbook](docs/runbook.md#webos-launcher) records the tested versions,
+recovery procedure, and checks to repeat on another TV.
 
 TV libraries use Plex's native hierarchy. Other Videos libraries can use a
 local hierarchy inferred from their existing folders, while playback keeps the
