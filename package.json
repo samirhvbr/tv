@@ -15,6 +15,6 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
-    "hls.js": "1.7.4"
+    "hls.js": "1.7.5"
   }
 }
