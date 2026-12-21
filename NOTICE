@@ -11,7 +11,7 @@ fixed, not a nuance to be interpreted.
 Third-party attribution
 -----------------------
 
-hls.js 1.7.4
+hls.js 1.7.5
 ------------
 The locally bundled browser HLS player is distributed under Apache-2.0.
 Source: https://github.com/video-dev/hls.js

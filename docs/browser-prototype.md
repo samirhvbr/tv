@@ -100,7 +100,7 @@ network outage, failed transcoder or unsupported codec.
 
 ## Player scope
 
-The native browser player is the starting point. A pinned local hls.js 1.7.4
+The native browser player is the starting point. A pinned local hls.js 1.7.5
 bundle adds HLS playback through Media Source Extensions in Chrome/Brave. Its
 Apache-2.0 license and upstream notices are in `public/vendor/hls-LICENSE.txt`
 and `NOTICE`; `node tools/vendor-hls.mjs --check` checks package provenance. MP4 media compatible with the

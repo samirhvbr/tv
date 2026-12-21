@@ -9,6 +9,33 @@ improvised at `git commit` time.
 Bodies are narrative: what changed, why, and what was measured. This file is
 never rewritten.
 
+## 0.1.12 - Update hls.js, Playwright and setup-node from the open Dependabot PRs
+
+This incorporates Dependabot PRs #3, #5 and #7 in one change. hls.js moves from
+1.7.4 to 1.7.5, and it is the only update here that reaches the prototype's
+runtime. The browser loads public/vendor/hls.min.js, which
+tools/vendor-hls.mjs now copies unchanged from the 1.7.5 npm package (SHA-256
+99a4302fc2142d36c221ab34a88a0804efe1f4670b4420da8e2a712f4f77d85a). That copy
+is why Dependabot's own branch failed the prototype check: it moved
+package.json and the lockfile but left the tracked bundle at 1.7.4, and the
+vendor check refuses a bundle that differs from the pinned package. The same
+check fails locally before the copy and passes after it. The patch release
+fixes live and Low-Latency HLS, fMP4 seek timing, subtitle loading after a
+failed segment, and EME session teardown on LG webOS. Of its two noted behavior
+changes, EME teardown does not reach this player, which sets only
+enableWorker: false and leaves EME off; the other only adds a space at CEA-608
+mid-row style codes, if a stream carries such captions. NOTICE and
+docs/browser-prototype.md now name 1.7.5, and the upstream license text in
+public/vendor/hls-LICENSE.txt is unchanged. The development-only Playwright
+test runner moves from 1.65.1 to 1.66.1, which bundles Chrome for Testing
+161.0.8219.4; the specs use none of 1.66's new retry options. The prototype
+workflow uses setup-node 7.2.0, still pinned by the full SHA of its v7.2.0 tag,
+with Node 22, npm's lockfile cache and read-only permissions unchanged.
+package.json and the lockfile are the union of the Dependabot branches, line
+for line, and npm 10.9.8 on Node 22 rewrites nothing in that lockfile. A local
+run on Node 22.23.2 passed the hls.js vendor check, the 32 Node checks and the
+20 Chromium checks, including the two that decode HLS through the bundle.
+
 ## 0.1.11 - Document the first webOS launcher deployment
 
 Record the first physical TV trial and the procedure for evaluating another
